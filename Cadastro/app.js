@@ -97,7 +97,7 @@ async function signOut() {
 
 getElement("profile-logout").onclick = signOut;
 getElement("profile-cancel").onclick = () => {
-  window.location.href = "../painel/index.html";
+  window.location.href = "painel/index.html";
 };
 
 supabaseClient.auth.onAuthStateChange((_event, session) => {
@@ -239,7 +239,7 @@ getElement("form-profile").addEventListener("submit", async (event) => {
 });
 
 function openDashboard() {
-  window.location.href = "../painel/index.html";
+  window.location.href = "painel/index.html";
 }
 
 supabaseClient.auth.getSession().then(({ data }) => handleSession(data.session));

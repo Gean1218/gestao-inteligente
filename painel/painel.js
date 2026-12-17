@@ -32,7 +32,7 @@ function configurarDesconexao() {
       return;
     }
 
-    window.location.href = "../Cadastro/index.html";
+    window.location.href = "../index.html";
   });
 }
 
@@ -69,14 +69,14 @@ async function atualizarDashboard() {
     const { data: { session }, error: erroSessao } = await supabaseClient.auth.getSession();
     if (erroSessao) throw erroSessao;
     if (!session) {
-      window.location.replace("../Cadastro/index.html");
+      window.location.replace("../index.html");
       return;
     }
 
     const { data: { user }, error: erroAutenticacao } = await supabaseClient.auth.getUser();
     if (erroAutenticacao) throw erroAutenticacao;
     if (!user) {
-      window.location.replace("../Cadastro/index.html");
+      window.location.replace("../index.html");
       return;
     }
 
@@ -87,7 +87,7 @@ async function atualizarDashboard() {
       .maybeSingle();
     if (erroPerfil) throw erroPerfil;
     if (!empreendedor) {
-      window.location.replace("../Cadastro/index.html");
+      window.location.replace("../index.html");
       return;
     }
 

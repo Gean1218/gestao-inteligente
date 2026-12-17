@@ -30,14 +30,14 @@
         const { data: { session }, error: erroSessao } = await supabaseClient.auth.getSession();
         if (erroSessao) throw erroSessao;
         if (!session) {
-            window.location.replace("../Cadastro/index.html");
+            window.location.replace("../index.html");
             return false;
         }
 
         const { data: { user }, error: erroUsuario } = await supabaseClient.auth.getUser();
         if (erroUsuario) throw erroUsuario;
         if (!user) {
-            window.location.replace("../Cadastro/index.html");
+            window.location.replace("../index.html");
             return false;
         }
 
@@ -48,7 +48,7 @@
             .maybeSingle();
         if (error) throw error;
         if (!empreendedor) {
-            window.location.replace("../Cadastro/index.html");
+            window.location.replace("../index.html");
             return false;
         }
 
