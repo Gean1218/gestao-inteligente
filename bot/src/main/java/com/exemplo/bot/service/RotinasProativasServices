@@ -1,0 +1,97 @@
+package com.exemplo.bot.service;
+
+import com.exemplo.bot.repository.GestaoRepository;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+@Service
+@ConditionalOnProperty(name = "bot.rotinas.ativas", havingValue = "true", matchIfMissing = true)
+public class RotinasProativasService {
+
+    private static final Logger log = LoggerFactory.getLogger(RotinasProativasService.class);
+    private static final ZoneId FUSO = ZoneId.of("America/Sao_Paulo");
+    private static final DateTimeFormatter DIA_MES = DateTimeFormatter.ofPattern("dd/MM");
+
+    private final GestaoRepository repo;
+    private final WhatsAppService whatsapp;
+    private final String templateResumo;
+    private final String templateAlerta;
+    private final String idioma;
+
+    public RotinasProativasService(GestaoRepository repo, WhatsAppService whatsapp,
+                                   @Value("${whatsapp.template.resumo-semanal:resumo_semanal}") String templateResumo,
+                                   @Value("${whatsapp.template.alerta-estoque:alerta_estoque_baixo}") String templateAlerta,
+                                   @Value("${whatsapp.template.idioma:pt_BR}") String idioma) {
+        this.repo = repo;
+        this.whatsapp = whatsapp;
+        this.templateResumo = templateResumo;
+        this.templateAlerta = templateAlerta;
+        this.idioma = idioma;
+    }
+
+    @Scheduled(fixedRate = 90_000)
+    public void resumoSemanal() {
+        OffsetDateTime fim = LocalDate.now(FUSO).atStartOfDay(FUSO).toOffsetDateTime();
+        OffsetDateTime inicio = fim.minusDays(7);
+        String periodo = inicio.format(DIA_MES) + " a " + fim.minusDays(1).format(DIA_MES);
+
+        for (var dono : repo.donosComWhatsapp()) {
+            try {
+                BigDecimal faturamento = repo.vendas(dono.id(), inicio, fim).stream()
+                        .map(v -> v.valor() == null ? BigDecimal.ZERO : v.valor())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                BigDecimal saldo = faturamento.subtract(repo.custoVendido(dono.id(), inicio, fim));
+                int baixos = produtosEmAlerta(dono.id()).size();
+
+                whatsapp.enviarTemplate(dono.whatsapp(), templateResumo, idioma,
+                        List.of(periodo, reais(faturamento), reais(saldo), String.valueOf(baixos)));
+            } catch (Exception e) {
+                log.error("Falha no resumo semanal do empreendedor {}", dono.id(), e);
+            }
+        }
+    }
+
+    @Scheduled(cron = "${bot.rotinas.cron-alertas:0 0 9 * * *}", zone = "America/Sao_Paulo")
+    public void alertaEstoqueBaixo() {
+        for (var dono : repo.donosComWhatsapp()) {
+            try {
+                var alertas = produtosEmAlerta(dono.id());
+                if (alertas.isEmpty()) {
+                    continue;
+                }
+                String lista = alertas.stream().limit(8)
+                        .map(p -> p.nome() + " (" + p.quantidade() + ")")
+                        .collect(Collectors.joining(", "));
+                if (alertas.size() > 8) {
+                    lista += " e mais " + (alertas.size() - 8);
+                }
+                whatsapp.enviarTemplate(dono.whatsapp(), templateAlerta, idioma,
+                        List.of(String.valueOf(alertas.size()), lista));
+            } catch (Exception e) {
+                log.error("Falha no alerta de estoque do empreendedor {}", dono.id(), e);
+            }
+        }
+    }
+
+    private List<GestaoRepository.Produto> produtosEmAlerta(String dono) {
+        return repo.estoque(dono).stream().filter(p -> p.quantidade() <= p.minimo()).toList();
+    }
+
+    private String reais(BigDecimal valor) {
+        return NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR")).format(valor)
+                .replace('\u00A0', ' ');
+    }
+}

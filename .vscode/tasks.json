@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Terminal interativo (bot)",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"cd bot && exec bash -i"
+			],
+			"isBackground": true
+		}
+	]
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão Inteligente — Cadastro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+  <section id="view-auth" class="auth" hidden>
+    <h1>Área do empreendedor</h1>
+    <p class="sub">Entre com seu e-mail e senha ou continue com o Google.</p>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button id="tab-login" type="button" role="tab" aria-selected="true">Entrar</button>
+        <button id="tab-signup" type="button" role="tab" aria-selected="false">Cadastrar</button>
+      </div>
+
+      <form id="form-auth">
+        <label for="auth-email">E-mail</label>
+        <input id="auth-email" type="email" autocomplete="email" required>
+        <label for="auth-password">Senha</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required>
+        <button class="btn" type="submit"><span id="auth-submit-label">Entrar</span></button>
+      </form>
+
+      <div class="divider" aria-hidden="true">ou</div>
+      <button id="btn-google" class="btn ghost" style="width:100%">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.3-3.9 7.1-9.7 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.2-5.6c-2 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span id="google-button-label">Entrar com Google</span>
+      </button>
+      <p class="sub auth-help">No cadastro, crie sua conta e complete os dados do negócio para liberar o painel.</p>
+      <div id="auth-msg" class="msg" role="alert" aria-live="assertive"></div>
+    </div>
+  </section>
+
+  <section id="view-profile" class="auth" hidden>
+    <h1>Complete seu cadastro</h1>
+    <p class="sub">Falta pouco: precisamos dos dados do seu negócio.</p>
+    <form id="form-profile" class="card" novalidate>
+      <label for="p-nome">Seu nome</label>
+      <input id="p-nome" required>
+      <label for="p-negocio">Nome do negócio</label>
+      <input id="p-negocio" required>
+      <label for="p-whatsapp">WhatsApp (opcional)</label>
+      <input id="p-whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+55 11 91234-5678">
+      <p class="sub">Informe o número com código do país para vincular seu negócio ao bot do WhatsApp.</p>
+      <button class="btn" id="profile-submit" type="submit">Salvar cadastro</button>
+      <div id="profile-msg" class="msg" role="status"></div>
+      <button class="btn ghost" type="button" id="profile-cancel" hidden>Voltar ao painel</button>
+      <button class="btn ghost" type="button" id="profile-logout" style="margin-top:12px">Sair</button>
+    </form>
+  </section>
+
+</main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

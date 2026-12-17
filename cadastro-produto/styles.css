@@ -1,0 +1,109 @@
+.produto-page-header {
+  margin-bottom: 20px;
+}
+
+.produto-page-header h1 {
+  margin-top: 18px;
+}
+
+.form-cadastro-produto {
+  padding: 20px;
+  border: 1px solid var(--bor);
+  border-radius: 16px;
+  background: var(--sup);
+}
+
+.campos-produto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.campos-produto .cam + .cam {
+  margin-top: 0;
+}
+
+.btn-nova-categoria {
+  height: 42px;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.btn-novo-fornecedor {
+  height: 42px;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.form-nova-categoria,
+.form-novo-relacionado {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--bor);
+  border-radius: 12px;
+  background: var(--fun);
+}
+
+.form-nova-categoria label,
+.form-novo-relacionado label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.acoes-categoria,
+.acoes-relacionado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.acoes-categoria .btn,
+.acoes-categoria .btn-sec,
+.acoes-relacionado .btn,
+.acoes-relacionado .btn-sec {
+  height: 48px;
+  margin: 0;
+  font-size: 15px;
+}
+
+#msgCategoria,
+#msgFornecedor {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.form-cadastro-produto .btn-sec {
+  height: 48px;
+  margin-top: 10px;
+}
+
+#msgCadastroProduto {
+  min-height: 22px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.voltar-estoque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tex);
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .form-cadastro-produto {
+    padding: 16px;
+  }
+
+  .campos-produto {
+    grid-template-columns: 1fr;
+  }
+}

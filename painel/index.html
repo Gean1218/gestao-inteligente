@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Inteligente — Painel do Empreendedor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section id="view-inicio" class="view">
+      <div class="painel-cabecalho">
+        <div>
+          <h1>Painel do Empreendedor</h1>
+          <p class="subtext" id="nome-empresa">Carregando negócio...</p>
+        </div>
+        <button type="button" class="btn-sair" id="btn-sair">
+          Sair da conta
+        </button>
+      </div>
+
+      <div class="res">
+        <p><span>Faturamento no mês:</span> <strong id="kpi-vendas">Carregando...</strong></p>
+        <p><span>Lucro bruto no mês:</span> <strong id="kpi-financeiro">Carregando...</strong></p>
+        <p><span>Quantidade em estoque:</span> <strong id="kpi-estoque">Carregando...</strong></p>
+      </div>
+      <p class="dashboard-legenda">Saldo do mês: faturamento realizado menos o custo dos produtos vendidos no período.</p>
+      <p id="dashboard-msg" class="dashboard-msg" role="status" aria-live="polite"></p>
+
+      <section class="menu-app" aria-labelledby="titulo-menu-app">
+        <h2 id="titulo-menu-app">Menu da aplicação</h2>
+        <p class="menu-app-desc">Acesse as ferramentas do seu negócio.</p>
+        <div class="menu-app-grid">
+          <button type="button" class="menu-app-item" data-location="../estoque/index.html">
+            <span class="menu-app-icone" aria-hidden="true">01</span>
+            <strong>Estoque</strong>
+            <span>Produtos, saldos e movimentações</span>
+            <span class="menu-app-seta" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-app-item" data-location="../cadastro-produto/index.html">
+            <span class="menu-app-icone" aria-hidden="true">02</span>
+            <strong>Cadastrar produto</strong>
+            <span>Adicione um produto ao seu estoque</span>
+            <span class="menu-app-seta" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-app-item" data-location="../relatorio/index.html">
+            <span class="menu-app-icone" aria-hidden="true">03</span>
+            <strong>Relatórios</strong>
+            <span>Consulte e solicite relatórios</span>
+            <span class="menu-app-seta" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="menu-app-item" data-location="../relatorio/index.html#historico">
+            <span class="menu-app-icone" aria-hidden="true">04</span>
+            <strong>Histórico</strong>
+            <span>Acompanhe os envios realizados</span>
+            <span class="menu-app-seta" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <a class="atalho-whatsapp"
+     href="https://wa.me/15551428404?text=menu"
+     target="_blank"
+     rel="noopener"
+     aria-label="Conversar com o bot no WhatsApp">
+    <img src="assets/whatsapp.png" alt="" aria-hidden="true" />
+  </a>
+
+  <nav class="nav">
+    <div>
+      <button type="button" class="active" data-target="view-inicio">Início</button>
+      <button type="button" data-location="../relatorio/index.html">Relatórios</button>
+      <button type="button" data-location="../estoque/index.html">Estoque</button>
+      <button type="button" data-location="../relatorio/index.html#historico">Histórico</button>
+      <button type="button" data-location="../Cadastro/index.html?perfil=editar">Conta</button>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../shared/gestao-service.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

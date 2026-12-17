@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Inteligente — Movimentação de Estoque</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <button type="button" class="vol" id="btnVoltar" aria-label="Voltar">← Voltar</button>
+      <h1 id="tituloPagina">Controle de Estoque</h1>
+    </header>
+
+    <section id="telaMovimentar" aria-live="polite">
+
+      <div id="etapa1">
+        
+        <p class="sub">Selecione o tipo de movimentação que deseja registrar no estoque do seu negócio.</p>
+
+        <div class="cam">
+          <span id="lblTipoOperacao" class="campo-label">Tipo de operação</span>
+          <div class="abas" role="group" aria-labelledby="lblTipoOperacao">
+            <button type="button" class="aba" data-op="Compra" aria-pressed="false">Entrada / Compra</button>
+            <button type="button" class="aba" data-op="Venda" aria-pressed="false">Venda</button>
+            <button type="button" class="aba" data-op="Ajuste" aria-pressed="false">Ajuste</button>
+          </div>
+          <span class="dica-campo">Venda registra uma saída comercial. Ajuste corrige o saldo por furto, defeito, perda ou contagem.</span>
+        </div>
+
+        <div class="res" id="resResumoInicial">
+          <p><span>Operação selecionada</span><strong id="txtOpSelecionada">Nenhuma</strong></p>
+          <p><span>Itens em alerta mínimo</span><strong id="txtQtdAlertas">0</strong></p>
+        </div>
+
+        <button type="button" class="btn" id="btnProsseguir">Prosseguir para lançamento</button>
+        <p id="msgEtapa1" class="err" style="min-height:22px; margin-top:12px; text-align:center;"></p>
+      </div>
+
+      <div id="etapa2e3" class="hidden">
+        <div class="etapa-tag" id="badgeEtapaForm"><strong>Atividade 2</strong> · Informar dados da movimentação</div>
+        <p class="sub">Informe a movimentação ou adicione os produtos que fazem parte da venda.</p>
+
+        <div id="boxErroAtividade3" class="alerta-box hidden" role="alert">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:.04em; opacity:.85; margin-bottom:4px;">
+            Mensagem de erro / Alerta do Sistema
+          </div>
+          <div id="textoErroSistema"></div>
+        </div>
+
+        <form id="formMovimentacao" novalidate>
+          <div class="res" style="margin-top:0; margin-bottom:18px;">
+            <p>
+              <span>Tipo de operação</span>
+              <strong id="lblOperacaoAtual">—</strong>
+            </p>
+            <p style="font-size:14px; color:var(--sut);">
+              <span id="descRegraOperacao">Soma quantidade ao saldo atual.</span>
+              <button type="button" id="btnTrocarOp" style="background:none; border:0; color:var(--azu); font-weight:700; cursor:pointer; text-decoration:underline;">Alterar</button>
+            </p>
+          </div>
+
+          <div id="painelItensMovimentacao" class="hidden">
+            <div class="cam hidden" id="boxFornecedorCompra">
+              <label for="selFornecedorCompra">Fornecedor (opcional)</label>
+              <select id="selFornecedorCompra" name="fornecedor_compra">
+                <option value="">Sem fornecedor informado</option>
+              </select>
+              <span class="dica-campo">O custo fica registrado na compra e o banco atualiza o estoque automaticamente.</span>
+              <span class="dica-campo hidden" id="avisoSemFornecedor">
+                Nenhum fornecedor cadastrado. Você pode registrar a compra sem selecionar um.
+              </span>
+            </div>
+            <div class="movement-items-heading">
+              <div>
+                <h2 id="tituloItensMovimentacao">Produtos da movimentação</h2>
+                <p class="dica-campo" id="dicaItensMovimentacao"></p>
+              </div>
+              <button type="button" class="btn-sec movement-add-button" id="btnAdicionarItemMovimentacao">+ Adicionar produto</button>
+            </div>
+            <div id="listaItensMovimentacao" class="movement-items-list"></div>
+            <div class="res movement-summary">
+              <p id="linhaTotalVenda" class="hidden"><span>Total da venda</span><strong id="totalVenda" aria-live="polite">R$ 0,00</strong></p>
+              <p id="linhaTotalCompra" class="hidden"><span>Total da compra</span><strong id="totalCompra" aria-live="polite">R$ 0,00</strong></p>
+              <p id="linhaTotalReposicao" class="hidden"><span>Unidades recebidas</span><strong id="totalReposicao">0 un</strong></p>
+              <p id="linhaTotalAjustes" class="hidden"><span>Produtos ajustados</span><strong id="totalAjustes">0</strong></p>
+            </div>
+          </div>
+
+          <div class="cam hidden" id="boxMotivoAjuste">
+            <label for="selMotivoAjuste">Motivo do ajuste *</label>
+            <select id="selMotivoAjuste" name="motivoAjuste">
+              <option value="">Selecione um motivo...</option>
+              <option value="Furto">Furto</option>
+              <option value="Produto defeituoso">Produto defeituoso</option>
+              <option value="Perda ou avaria">Perda ou avaria</option>
+              <option value="Produto vencido">Produto vencido</option>
+              <option value="Contagem de inventário">Contagem de inventário</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="cam" id="boxObservacaoMovimentacao">
+            <label for="inpMotivo" id="lblMotivo">Motivo / Observação (Opcional)</label>
+            <input
+              type="text"
+              id="inpMotivo"
+              name="motivo"
+              maxlength="120"
+              placeholder="Ex: Compra de fornecedor..."
+            />
+            <span class="dica-campo hidden" id="dicaDetalheAjuste">Para “Outro”, descreva o motivo do ajuste.</span>
+          </div>
+
+          <button type="submit" class="btn" id="btnEnviarMovimentacao">Enviar movimentação</button>
+
+          <p id="msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="telaSaldos" class="hidden" aria-live="polite">
+      <p class="sub">Acompanhe o saldo atualizado dos seus produtos e os alertas de reposição de estoque mínimo.</p>
+
+      <div class="produto-cadastro-link">
+        <p>Precisa adicionar um produto?</p>
+        <a class="btn-sec" href="../cadastro-produto/index.html">+ Cadastrar produto</a>
+      </div>
+
+      <p id="msgSaldos" class="err" role="status"></p>
+
+      <div class="res" style="margin-top:0;">
+        <p><span>Total de produtos</span><strong id="statTotalProdutos">0</strong></p>
+        <p><span>Produtos em estoque mínimo</span><strong id="statAlertasMinimo" class="err">0</strong></p>
+      </div>
+
+      <div class="filtros-estoque">
+        <div class="cam">
+          <label for="buscaProduto">Buscar produto</label>
+          <input id="buscaProduto" type="search" placeholder="Digite o nome do produto..." autocomplete="off">
+        </div>
+        <div class="cam">
+          <label for="filtroCategoria">Categoria</label>
+          <select id="filtroCategoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <button type="button" class="btn-sec filtro-limpar" id="limparFiltrosEstoque">Limpar filtros</button>
+      </div>
+
+      <div class="card-lista" id="listaProdutos"></div>
+    </section>
+
+    <section id="telaHistorico" class="hidden" aria-live="polite">
+      <p class="sub">Registro cronológico de entradas / compras, vendas e ajustes realizados.</p>
+      <p id="msgHistorico" class="err" role="status"></p>
+
+      <div class="abas" role="group" aria-label="Filtrar histórico por tipo" style="margin-bottom:14px;">
+        <button type="button" class="aba filtro-hist" data-filtro="Todos" aria-pressed="true">Todos</button>
+        <button type="button" class="aba filtro-hist" data-filtro="Entrada / Compra" aria-pressed="false">Entradas / Compras</button>
+        <button type="button" class="aba filtro-hist" data-filtro="Venda" aria-pressed="false">Vendas</button>
+        <button type="button" class="aba filtro-hist" data-filtro="Ajuste" aria-pressed="false">Ajustes</button>
+      </div>
+
+      <div class="card-lista" id="listaHistorico"></div>
+
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Navegação principal">
+    <div>
+      <button type="button" data-nav="movimentar" aria-current="page">Movimentar</button>
+      <button type="button" data-nav="saldos">Saldos &amp; Alertas</button>
+      <button type="button" data-nav="historico">Histórico</button>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../shared/gestao-service.js"></script>
+  <script src="estoque.js"></script>
+</body>
+</html>

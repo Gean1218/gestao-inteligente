@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Inteligente — Relatórios</title>
+  <link rel="stylesheet" href="../painel/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <p id="report-init-msg" class="dashboard-msg" role="status" aria-live="polite"></p>
+
+    <div id="report-content" class="hidden">
+      <section id="view-relatorios" class="view">
+        <a class="vol" href="../painel/index.html">← Voltar</a>
+        <h1>Relatórios</h1>
+        <p class="subtext">Acompanhe os números do negócio e gere relatórios detalhados.</p>
+
+        <section class="dashboard-section" aria-labelledby="titulo-visao-geral">
+          <h2 id="titulo-visao-geral">Visão geral</h2>
+          <p id="dashboard-msg" class="dashboard-msg" role="status" aria-live="polite"></p>
+
+          <div class="stock-value-grid">
+            <article class="stock-value-card">
+              <h3>Faturamento realizado</h3>
+              <p id="kpi-faturamento-realizado">Carregando...</p>
+              <span>Vendas registradas neste mês</span>
+            </article>
+            <article class="stock-value-card">
+              <h3>Lucro bruto realizado</h3>
+              <p id="kpi-lucro-realizado">Carregando...</p>
+              <span>Faturamento menos o custo dos produtos vendidos</span>
+            </article>
+            <article class="stock-value-card">
+              <h3>Custo dos produtos vendidos</h3>
+              <p id="kpi-custo-produtos-vendidos">Carregando...</p>
+              <span>Baseado nas vendas deste mês</span>
+            </article>
+          </div>
+
+          <div class="dashboard-insight-grid">
+            <article class="insight-card insight-critical">
+              <h3>Estoque crítico</h3>
+              <p class="insight-description">Produtos no limite mínimo ou abaixo dele.</p>
+              <ul id="alertas-estoque-lista" class="insight-list" aria-live="polite"><li class="insight-empty">Carregando alertas...</li></ul>
+              <a class="insight-link" href="../estoque/index.html">Abrir estoque</a>
+            </article>
+
+            <article class="insight-card">
+              <h3>Sem vendas nos últimos 30 dias</h3>
+              <p class="insight-description">Produtos parados que podem merecer uma promoção.</p>
+              <ul id="estoque-parado-lista" class="insight-list" aria-live="polite"><li class="insight-empty">Carregando...</li></ul>
+              <a class="insight-link" href="../estoque/index.html">Ver produtos</a>
+            </article>
+
+            <article class="insight-card">
+              <h3>Mais vendidos neste mês</h3>
+              <p class="insight-description">Os produtos com mais unidades vendidas.</p>
+              <div id="top-produtos-grafico" class="ranking-chart" role="img" aria-label="Gráfico de barras das unidades vendidas por produto neste mês">Carregando...</div>
+            </article>
+
+            <article class="insight-card insight-forecast">
+              <h3>Previsão de estoque</h3>
+              <p class="insight-description">Média dos últimos 30 dias; sugestão para manter 7 dias de estoque.</p>
+              <ul id="previsao-ruptura-lista" class="insight-list" aria-live="polite"><li class="insight-empty">Carregando...</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="titulo-gerar-relatorio">
+          <h2 id="titulo-gerar-relatorio">Gerar relatório</h2>
+          <p class="subtext">Configure os parâmetros para gerar e baixar seu relatório.</p>
+
+          <form id="form-relatorio">
+            <div class="cam">
+              <label for="tipo-relatorio">Tipo de relatório</label>
+              <select id="tipo-relatorio" required>
+                <option value="" disabled selected>Selecione o tipo de relatório...</option>
+                <option value="vendas">Relatório de Vendas</option>
+                <option value="financeiro">Relatório Financeiro</option>
+                <option value="estoque">Relatório de Estoque</option>
+              </select>
+            </div>
+
+            <div class="cam">
+              <label>Período de consulta</label>
+              <div class="flex-row">
+                <div id="grupo-data-inicio">
+                  <span class="subtext" style="font-size: 13px;">Data Inicial</span>
+                  <input type="date" id="data-inicio" required />
+                </div>
+                <div>
+                  <label class="subtext" id="rotulo-data-fim" for="data-fim" style="font-size: 13px;">Data Final</label>
+                  <input type="date" id="data-fim" required />
+                </div>
+              </div>
+              <p id="ajuda-periodo" class="subtext"></p>
+            </div>
+
+            <div class="cam">
+              <label>Formato do arquivo</label>
+              <div class="abas" style="margin-top: 4px;">
+                <button type="button" class="aba" role="tab" aria-pressed="true" data-formato="PDF">PDF (.pdf)</button>
+                <button type="button" class="aba" role="tab" aria-pressed="false" data-formato="CSV">CSV (.csv)</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" id="btn-solicitar" disabled>Gerar relatório</button>
+          </form>
+
+          <div id="msg" role="status" aria-live="polite"></div>
+
+          <div id="resultado-container" class="hidden" style="margin-top: 24px;">
+            <div class="res">
+              <p style="margin-bottom: 8px;"><span>Status:</span> <strong class="suc">Gerado</strong></p>
+              <p><span id="resumo-arquivo-nome">Arquivo: —</span> <button type="button" class="vol" id="btn-baixar" style="font-size: 15px;">Baixar 📥</button></p>
+            </div>
+
+            <div class="res" style="margin-top: 12px;">
+              <h3 style="font-size: 17px; margin-bottom: 8px;">Dados Consolidados</h3>
+              <div class="table-scroll">
+                <table id="tabela-dados">
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-historico" class="view hidden">
+        <h1>Histórico de Relatórios</h1>
+        <p class="subtext">Relatórios salvos na conta.</p>
+        <p id="historico-msg" class="dashboard-msg" role="status" aria-live="polite"></p>
+
+        <div class="table-scroll" style="margin-top: 16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocolo</th>
+                <th>Tipo</th>
+                <th>Período</th>
+                <th>Formato</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historico-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="nav">
+    <div>
+      <button type="button" data-location="../painel/index.html">Início</button>
+      <button type="button" class="active" data-target="view-relatorios">Relatórios</button>
+      <button type="button" data-location="../estoque/index.html">Estoque</button>
+      <button type="button" data-target="view-historico">Histórico</button>
+      <button type="button" data-location="../Cadastro/index.html?perfil=editar">Conta</button>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../shared/gestao-service.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.10.0/dist/apexcharts.min.js"></script>
+  <script src="relatorio.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Inteligente — Cadastrar produto</title>
+  <link rel="stylesheet" href="../estoque/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="produto-page-header">
+      <a class="vol" href="../estoque/index.html">← Voltar ao estoque</a>
+      <h1>Cadastrar produto</h1>
+      <p class="sub">Informe os dados do produto. Os campos financeiros e de estoque começam em zero.</p>
+    </header>
+
+    <form id="formCadastroProduto" class="form-cadastro-produto" novalidate>
+      <div class="cam">
+        <label for="inpNomeProduto">Nome do produto *</label>
+        <input id="inpNomeProduto" name="nome" type="text" maxlength="160" autocomplete="off" required />
+      </div>
+
+      <div class="campos-produto">
+        <div class="cam">
+          <label for="selCategoriaProduto">Categoria *</label>
+          <select id="selCategoriaProduto" name="categoria_id" required>
+            <option value="" disabled selected>Selecione uma categoria</option>
+          </select>
+          <button type="button" class="btn-sec btn-nova-categoria" id="btnAbrirCategoria" aria-expanded="false" aria-controls="formNovaCategoria">
+            + Adicionar categoria
+          </button>
+        </div>
+        <div class="cam">
+          <label for="selFornecedorProduto">Fornecedor (opcional)</label>
+          <select id="selFornecedorProduto" name="fornecedor_id">
+            <option value="">Sem fornecedor</option>
+          </select>
+          <button type="button" class="btn-sec btn-novo-fornecedor" id="btnAbrirFornecedor" aria-expanded="false" aria-controls="formNovoFornecedor">
+            + Adicionar fornecedor
+          </button>
+          <div id="formNovoFornecedor" class="form-novo-relacionado hidden">
+            <label for="inpNomeFornecedor">Nome do fornecedor</label>
+            <input id="inpNomeFornecedor" type="text" maxlength="120" autocomplete="organization" />
+            <div class="acoes-relacionado">
+              <button type="button" class="btn" id="btnSalvarFornecedor">Salvar fornecedor</button>
+              <button type="button" class="btn-sec" id="btnCancelarFornecedor">Cancelar</button>
+            </div>
+            <p id="msgFornecedor" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="formNovaCategoria" class="form-nova-categoria hidden">
+        <label for="inpNomeCategoria">Nome da nova categoria</label>
+        <input id="inpNomeCategoria" type="text" maxlength="120" autocomplete="off" />
+        <div class="acoes-categoria">
+          <button type="button" class="btn" id="btnSalvarCategoria">Salvar categoria</button>
+          <button type="button" class="btn-sec" id="btnCancelarCategoria">Cancelar</button>
+        </div>
+        <p id="msgCategoria" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="campos-produto">
+        <div class="cam">
+          <label for="inpPrecoCusto">Preço de custo</label>
+          <input id="inpPrecoCusto" name="preco_custo" type="number" min="0" step="0.01" value="0" required />
+        </div>
+        <div class="cam">
+          <label for="inpPrecoVenda">Preço de venda</label>
+          <input id="inpPrecoVenda" name="preco_venda" type="number" min="0" step="0.01" value="0" required />
+        </div>
+      </div>
+
+      <div class="campos-produto">
+        <div class="cam">
+          <label for="inpQuantidadeInicial">Quantidade inicial (un)</label>
+          <input id="inpQuantidadeInicial" name="quantidade" type="number" min="0" step="1" value="0" required />
+        </div>
+        <div class="cam">
+          <label for="inpEstoqueMinimo">Estoque mínimo (un)</label>
+          <input id="inpEstoqueMinimo" name="estoque_minimo" type="number" min="0" step="1" value="0" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="btnSalvarProduto">Salvar produto</button>
+      <p id="msgCadastroProduto" role="status" aria-live="polite"></p>
+      <a class="btn-sec voltar-estoque" href="../estoque/index.html">Voltar ao estoque</a>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../shared/gestao-service.js"></script>
+  <script src="cadastro-produto.js"></script>
+</body>
+</html>
